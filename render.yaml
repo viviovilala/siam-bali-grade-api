@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: siam-bali-grade-api
+    runtime: python
+    rootDir: cloud_api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
